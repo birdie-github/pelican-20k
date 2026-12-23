@@ -1,8 +1,8 @@
 # Pelican on a bicycle, in 20KB
 
-[![Twelve moments from the demo, from a crude doodle to a black hole](docs/preview.jpg)](../../releases/latest)
+[![Twelve moments from the demo, from a crude doodle to a black hole](docs/preview.jpg)](https://x.com/goodside/status/2135412442935279620)
 
-**[Watch the video](../../releases/latest)** (on the releases page)
+**[Watch the video on X](https://x.com/goodside/status/2135412442935279620)**, where it was first posted, or [download it in full quality](../../releases/latest) (130 MB).
 
 **Flashing lights:** the art-styles section, from about 41 to 49 seconds in, cuts faster and faster between bright colors.
 
