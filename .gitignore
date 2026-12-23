@@ -1,0 +1,22 @@
+# build output (src/)
+src/tiny
+src/cm
+src/*.elf
+src/*.o
+src/*.so
+src/sh.bin
+src/imports.*
+src/param.inc
+src/payload.cm
+src/ren
+src/ren.in
+src/ren.out
+src/ren.keys
+src/chk
+src/dirdump
+src/cache/
+src/__pycache__/
+src/L[0-9]*/
+*.ppm
+*.pcm
+.DS_Store

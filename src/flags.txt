@@ -1,0 +1,1 @@
+-Os -fno-schedule-insns2 -fno-move-loop-invariants -fno-tree-loop-im -mfpmath=387 -fno-caller-saves -fno-inline-functions-called-once -fno-peephole2 -fira-algorithm=priority
