@@ -20,7 +20,36 @@ There are no images, 3D models, or audio files inside. The pelican, the scenery,
 
 A full render of all 2,475 frames takes an estimated 15 minutes on an M1 Pro.
 
-## Running it
+## Rendering it offline (recommended)
+
+**This is the best way to see it.** Running the demo live will probably skip frames on almost any graphics card. On an M1 Pro, the slowest parts take about two seconds per frame. Rendering offline draws every frame at full quality and gives you a smooth video.
+
+It draws in Chrome using WebGL, so it doesn't need Linux. You need Chrome, Python 3, a C++ compiler, and ffmpeg.
+
+1. Write the soundtrack to a file and start a local web server:
+
+   ```
+   git clone https://github.com/goodside/pelican-20k
+   cd pelican-20k/src
+   g++ -O2 wav.cpp -o wav
+   ./wav audio.wav
+   python3 -m http.server -d web 8000
+   ```
+
+2. Open <http://localhost:8000/render.html> in Chrome and click **Render**. Keep the tab open and visible until it saves `pelican.h264`, about 400 MB. Expect roughly 15 minutes on an M1 Pro. To try it quickly first, set the frames to 0 and 60.
+
+3. Stop the server with Ctrl+C, then join the picture and sound. Adjust the path if your downloads go somewhere else:
+
+   ```
+   ffmpeg -framerate 30 -i ~/Downloads/pelican.h264 -i audio.wav \
+     -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 320k -shortest pelican.mp4
+   ```
+
+If you only want to watch it, the finished video is on the [releases page](../../releases/latest).
+
+## Running it live
+
+This runs the real 20KB program, but [rendering it offline](#rendering-it-offline-recommended) looks far better on most hardware.
 
 Download `pelican_20k` from the [releases page](../../releases/latest), then:
 

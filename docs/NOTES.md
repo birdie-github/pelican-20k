@@ -12,6 +12,8 @@ Run everything here from `src/`. The player has no command-line options; any key
 | `build.sh`, `link.ld` | compile, hash the imports, cut every symbol table off |
 | `cm.cpp`, `cm.par` | context-mixing packer (`./all.sh 500 7` searches its parameters for 500 steps, seed 7) |
 | `stub.asm` | unpacker |
+| `wav.cpp` | writes the soundtrack to a WAV file |
+| `web/render.html` | page that renders the video on a GPU |
 
 Size searches: `ren.cpp` and `applyren.py` (names), `trnames.py` and `trfuncs.py` (carry names over a shader edit), `layout.py` (table order).
 
@@ -31,5 +33,5 @@ Needs OpenGL 4.3 or newer with a compatibility profile. Exact size depends on th
 
 ## Rendering on a GPU, in a browser
 
-`python3 mkweb.py` packs the same shaders into `web/pelican_web.js`, a WebGL2 worker. Post it `{cmd:'init'}`, then `{cmd:'still',f:900}` or `{cmd:'run',a:675,b:1013}` for an H.264 stream of those frames. On an M1 Pro all 2,475 frames take roughly 15 minutes, most of it the space scenes.
+The README has the steps for using `web/render.html`. `python3 mkweb.py` rebuilds the worker it uses, `web/pelican_web.js`, after a shader change (build first). To drive the worker yourself, post it `{cmd:'init'}`, then `{cmd:'still',f:900}` or `{cmd:'run',a:675,b:1013}` for an H.264 stream of those frames. On an M1 Pro all 2,475 frames take roughly 15 minutes, most of it the space scenes.
 `web/h1.json` holds the original renderer's random values, because GPUs round `sin` differently and would move the palm trees.

@@ -20,3 +20,7 @@ src/L[0-9]*/
 *.ppm
 *.pcm
 .DS_Store
+src/wav
+*.wav
+*.h264
+*.mp4

@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pelican renderer</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em;color:#222;background:#fff}
+input{width:5em;font:inherit}button{font:inherit;padding:.4em 1.2em}progress{width:100%;height:1.2em}
+@media(prefers-color-scheme:dark){body{color:#ddd;background:#181818}}
+</style>
+<h1>Pelican renderer</h1>
+<p>Draws every frame on your GPU and saves them as <code>pelican.h264</code>. Keep this tab open until it finishes. Nothing is uploaded.</p>
+<p><label>From frame <input id="a" type="number" min="0" max="2474" value="0"></label>
+<label>up to <input id="b" type="number" min="1" max="2475" value="2475"></label>
+<button id="go">Render</button></p>
+<progress id="bar" value="0" max="1"></progress>
+<p id="msg" role="status">Ready. There are 2,475 frames, 30 per second.</p>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,min=s=>s<90?Math.round(s)+' s':(s/60).toFixed(1)+' min';
+$('go').onclick=()=>{
+  const a=Math.max(0,+$('a').value|0),b=Math.min(2475,+$('b').value|0);
+  if(b<=a)return say('The second number has to be larger than the first.');
+  if(!window.VideoEncoder)return say('This browser has no WebCodecs here. Use a recent Chrome, and open the page from localhost.');
+  $('go').disabled=true;say('Compiling shaders...');
+  const w=new Worker('pelican_web.js'),fail=t=>{say('Failed: '+t);$('go').disabled=false;w.terminate()};
+  w.onerror=e=>fail(e.message||'could not load pelican_web.js');
+  w.onmessage=({data:m})=>{
+    if(m.prog){$('bar').value=m.prog/m.of;say(`${m.prog} of ${m.of} frames, ${min(m.s)} so far`)}
+    if(!m.ok)return;
+    if(m.ok.error)return fail(m.ok.error);
+    if(!m.blob)return w.postMessage({cmd:'run',a,b,rate:40e6});
+    const l=document.createElement('a');l.href=URL.createObjectURL(m.blob);l.download='pelican.h264';l.textContent='Save it again';l.click();
+    $('bar').value=1;say(`Done: ${m.ok.frames} frames in ${min(m.ok.sec)}. Saved pelican.h264. `);$('msg').append(l);$('go').disabled=false;w.terminate();
+  };
+  w.postMessage({cmd:'init'});
+};
+</script>
