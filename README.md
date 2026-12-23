@@ -113,7 +113,7 @@ Light near the hole follows null geodesics in Schwarzschild spacetime, the paths
 - The redshift dims and tints colors plausibly, but doesn't shift a real spectrum.
 - The exhaust trails are bent with a first-order formula.
 - The disk's colors and brightness are styled. They ignore its temperature and rotation.
-- Real pelicans have some structural strength.
+- The pelicans have no strength at all, so they stretch smoothly. A real body would resist, then tear apart.
 
 ## Building it
 
