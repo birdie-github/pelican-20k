@@ -4,8 +4,6 @@
 
 **[Watch the video on X](https://x.com/goodside/status/2135412442935279620)**, where it was first posted, or [download it in full quality](../../releases/latest) (130 MB).
 
-**Flashing lights:** the art-styles section, from about 41 to 49 seconds in, cuts faster and faster between bright colors.
-
 Claude Opus 5.6 draws a pelican on a bicycle. It starts as a bad doodle and ends in a black hole 82.5 seconds later, then loops. The whole demo, music included, is one 20,477-byte Linux executable, written in C++ and GLSL with some assembly.
 
 There are no images, 3D models, or audio files inside. The pelican, the scenery, and the soundtrack are all computed as it runs.
